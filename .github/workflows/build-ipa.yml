@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-ipa:
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout Repository
@@ -43,5 +43,3 @@ jobs:
       - name: Upload .IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DokaFujiAI-IPA
-          path: DokaFujiAI-Unsigned.ipa
