@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-ipa:
-    runs-on: macos-latest
+    runs-on: macos-13
 
     steps:
       - name: Checkout Repository
@@ -16,11 +16,11 @@ jobs:
       - name: Unzip Project
         run: unzip -o DokaFujiAI-iOS.zip
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
-
-      - name: Generate Xcode Project
-        run: xcodegen generate
+      - name: Download XcodeGen Binary
+        run: |
+          curl -L https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o xcodegen.zip
+          unzip -q xcodegen.zip
+          ./xcodegen/bin/xcodegen generate
 
       - name: Build Unsigned Release .app (arm64)
         run: |
