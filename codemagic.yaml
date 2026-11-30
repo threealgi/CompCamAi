@@ -6,7 +6,7 @@ workflows:
     scripts:
       - name: Unzip Project
         script: |
-          unzip -o DokaFujiAI-iOS.zip
+          unzip -o 1 DokaFujiAI-iOS.zip
       - name: Install XcodeGen & Generate Project
         script: |
           curl -L https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o xcodegen.zip
