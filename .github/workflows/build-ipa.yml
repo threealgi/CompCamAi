@@ -1,0 +1,47 @@
+name: Build DokaFujiAI iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Unzip Project
+        run: unzip -o DokaFujiAI-iOS.zip
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build Unsigned Release .app (arm64)
+        run: |
+          xcodebuild -project DokaFujiAI.xcodeproj \
+            -scheme DokaFujiAI \
+            -configuration Release \
+            -sdk iphoneos \
+            -arch arm64 \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package into .IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/DokaFujiAI.app Payload/
+          zip -r DokaFujiAI-Unsigned.ipa Payload
+
+      - name: Upload .IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DokaFujiAI-IPA
+          path: DokaFujiAI-Unsigned.ipa
