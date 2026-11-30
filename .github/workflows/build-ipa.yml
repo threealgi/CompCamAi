@@ -2,7 +2,7 @@ name: Build DokaFujiAI iOS IPA
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
           unzip -q xcodegen.zip
           ./xcodegen/bin/xcodegen generate
 
-      - name: Build Unsigned Release .app (arm64)
+      - name: Build Unsigned Release .app
         run: |
           xcodebuild -project DokaFujiAI.xcodeproj \
             -scheme DokaFujiAI \
@@ -43,3 +43,5 @@ jobs:
       - name: Upload .IPA Artifact
         uses: actions/upload-artifact@v4
         with:
+          name: DokaFujiAI-IPA
+          path: DokaFujiAI-Unsigned.ipa
