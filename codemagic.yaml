@@ -16,7 +16,7 @@ workflows:
           keychain add-certificates
       - name: Unzip & Match Bundle ID
         script: |
-          unzip -o DokaFujiAI-iOS_v6.zip
+          unzip -o DokaFujiAI-iOS_v7.zip
           sed -i '' 's/com.dokafujiai.app/app.pineapple5351.fox5094/g' project.yml
           curl -L https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip -o xcodegen.zip
           unzip -q xcodegen.zip
