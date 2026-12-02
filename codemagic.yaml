@@ -1,7 +1,7 @@
 workflows:
   ios-signed-ipa:
     name: SoraCam v1 Signed IPA (AdHoc)
-    max_build_duration: 60
+    max_build_duration: 45
     instance_type: mac_mini_m2
     environment:
       ios_signing:
@@ -15,19 +15,30 @@ workflows:
         BUNDLE_ID: "app.pineapple5351.fox5094"
       xcode: latest
     scripts:
+      - name: Set up keychain & code signing
+        script: |
+          keychain initialize
+          keychain add-certificates
       - name: Install XcodeGen if needed
         script: |
           if ! command -v xcodegen &> /dev/null; then
             brew install xcodegen
           fi
-      - name: Patch Bundle ID for AdHoc Signing
+      - name: Prepare Source, Patch Bundle ID & Generate Xcode Project
         script: |
+          if [ ! -f "project.yml" ]; then
+            if [ -f "DokaFujiAI-iOS_v1.zip" ]; then
+              unzip -o DokaFujiAI-iOS_v1.zip
+            elif [ -f "DokaFujiAI-iOS_v1/project.yml" ]; then
+              cp -R DokaFujiAI-iOS_v1/. .
+            fi
+          fi
           sed -i '' "s/com\.dokafujiai\.app/${BUNDLE_ID}/g" project.yml
           xcodegen generate
       - name: Set up code signing settings on Xcode project
         script: |
           xcode-project use-profiles
-      - name: Build IPA
+      - name: Build Signed IPA
         script: |
           xcode-project build-ipa \
             --project "$XCODE_PROJECT" \
