@@ -26,12 +26,12 @@ workflows:
           fi
       - name: Prepare Source, Patch Bundle ID & Generate Xcode Project
         script: |
-          if [ ! -f "project.yml" ]; then
-            if [ -f "DokaFujiAI-iOS_v1.zip" ]; then
-              unzip -o DokaFujiAI-iOS_v1.zip
-            elif [ -f "DokaFujiAI-iOS_v1/project.yml" ]; then
-              cp -R DokaFujiAI-iOS_v1/. .
-            fi
+          if [ -f "DokaFujiAI-iOS_v1.zip" ]; then
+            echo ">>> Extracting latest DokaFujiAI-iOS_v1.zip (overwrite)..."
+            unzip -o DokaFujiAI-iOS_v1.zip
+          elif [ -f "DokaFujiAI-iOS_v1/project.yml" ]; then
+            echo ">>> Copying latest DokaFujiAI-iOS_v1 folder..."
+            cp -R DokaFujiAI-iOS_v1/. .
           fi
           sed -i '' "s/com\.dokafujiai\.app/${BUNDLE_ID}/g" project.yml
           xcodegen generate
